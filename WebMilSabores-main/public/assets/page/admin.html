@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel Administrador</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+    <div class="admin-layout">
+        <nav class="admin-menu">
+            <ul>
+                <li><a href="#home" id="menu-home">Home</a></li>
+                <li><a href="#productos" id="menu-productos">Productos</a></li>
+                <li><a href="#usuarios" id="menu-usuarios">Usuarios</a></li>
+                <li><a href="index.html">Salir</a></li>
+            </ul>
+        </nav>
+        <main class="admin-content">
+            <section id="home" class="section">
+                <h2>Bienvenido Administrador</h2>
+                <p>Selecciona una opción del menú para gestionar el sistema.</p>
+            </section>
+            <section id="productos" class="section" style="display:none;">
+                <h2>Mantenedor de Productos</h2>
+                <div id="alert-producto" class="alert" style="display:none;"></div>
+                <form id="form-producto">
+                    <div class="form-group">
+                        <label for="codigoProducto">Código producto *</label>
+                        <input type="text" id="codigoProducto" name="codigoProducto" minlength="3" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="nombreProducto">Nombre *</label>
+                        <input type="text" id="nombreProducto" name="nombreProducto" maxlength="100" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="descripcionProducto">Descripción</label>
+                        <textarea id="descripcionProducto" name="descripcionProducto" maxlength="500"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="precioProducto">Precio *</label>
+                        <input type="number" id="precioProducto" name="precioProducto" min="0" step="0.01" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="stockProducto">Stock *</label>
+                        <input type="number" id="stockProducto" name="stockProducto" min="0" step="1" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="stockCritico">Stock crítico</label>
+                        <input type="number" id="stockCritico" name="stockCritico" min="0" step="1">
+                    </div>
+                    <div class="form-group">
+                        <label for="categoriaProducto">Categoría *</label>
+                        <select id="categoriaProducto" name="categoriaProducto" required>
+                            <option value="">Seleccione categoría</option>
+                            <option value="Tortas">Tortas</option>
+                            <option value="Kuchen">Kuchen</option>
+                            <option value="Galletas">Galletas</option>
+                            <option value="Otros">Otros</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="imagenProducto">Imagen</label>
+                        <input type="file" id="imagenProducto" name="imagenProducto" accept="image/*">
+                    </div>
+                    <button type="submit" class="btn">Guardar Producto</button>
+                </form>
+                <h3>Listado de Productos</h3>
+                <table class="table" id="tabla-productos">
+                    <thead>
+                        <tr>
+                            <th>Código</th>
+                            <th>Nombre</th>
+                            <th>Precio</th>
+                            <th>Stock</th>
+                            <th>Categoría</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Aquí se mostrarán los productos -->
+                    </tbody>
+                </table>
+            </section>
+            <section id="usuarios" class="section" style="display:none;">
+                <h2>Mantenedor de Usuarios</h2>
+                <div id="alert-usuario" class="alert" style="display:none;"></div>
+                <form id="form-usuario">
+                    <div class="form-group">
+                        <label for="runUsuario">RUN *</label>
+                        <input type="text" id="runUsuario" name="runUsuario" minlength="7" maxlength="9" required placeholder="Ej: 19011022K">
+                    </div>
+                    <div class="form-group">
+                        <label for="nombreUsuario">Nombre *</label>
+                        <input type="text" id="nombreUsuario" name="nombreUsuario" maxlength="50" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="apellidosUsuario">Apellidos *</label>
+                        <input type="text" id="apellidosUsuario" name="apellidosUsuario" maxlength="100" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="correoUsuario">Correo *</label>
+                        <input type="email" id="correoUsuario" name="correoUsuario" maxlength="100" required placeholder="ejemplo@duoc.cl">
+                    </div>
+                    <div class="form-group">
+                        <label for="fechaNacimientoUsuario">Fecha Nacimiento</label>
+                        <input type="date" id="fechaNacimientoUsuario" name="fechaNacimientoUsuario">
+                    </div>
+                    <div class="form-group">
+                        <label for="tipoUsuario">Tipo de Usuario *</label>
+                        <select id="tipoUsuario" name="tipoUsuario" required>
+                            <option value="">Seleccione tipo</option>
+                            <option value="Administrador">Administrador</option>
+                            <option value="Cliente">Cliente</option>
+                            <option value="Vendedor">Vendedor</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="regionUsuario">Región *</label>
+                        <select id="regionUsuario" name="regionUsuario" required>
+                            <option value="">Seleccione región</option>
+                            <!-- JS llenará las regiones -->
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="comunaUsuario">Comuna *</label>
+                        <select id="comunaUsuario" name="comunaUsuario" required disabled>
+                            <option value="">Seleccione comuna</option>
+                            <!-- JS llenará las comunas -->
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="direccionUsuario">Dirección *</label>
+                        <input type="text" id="direccionUsuario" name="direccionUsuario" maxlength="300" required>
+                    </div>
+                    <button type="submit" class="btn">Guardar Usuario</button>
+                </form>
+                <h3>Listado de Usuarios</h3>
+                <table class="table" id="tabla-usuarios">
+                    <thead>
+                        <tr>
+                            <th>RUN</th>
+                            <th>Nombre</th>
+                            <th>Apellidos</th>
+                            <th>Correo</th>
+                            <th>Tipo</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Aquí se mostrarán los usuarios -->
+                    </tbody>
+                </table>
+            </section>
+        </main>
+    </div>
+    <script src="assets/js/admin.js"></script>
+</body>
+</html>

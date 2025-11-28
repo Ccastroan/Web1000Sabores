@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mil Sabores</title>
+    <link rel="icon" type="image/png" href="/assets/img/icono.png" >
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+
+    <link href="assets/css/style.css" rel="stylesheet">
+
+</head>
+<body>
+    <header>
+    <nav class="navbar navbar-expand-lg" >
+    <div class="container">
+
+    <a class="navbar-brand d-flex align-items-center" href="index.html">
+        <img src="assets/img/icon.png" alt="Mil Sabores" width="60" class="me-3">
+        <span  class= "logo-text">Mil Sabores</span>
+    </a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+        aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="mainNav">
+    <ul class="navbar-nav ms-auto align-items-lg-center">
+        <li class="nav-item">
+            <a class="nav-link active" aria-current="page" href="index.html">Home</a>
+        </li>
+       <li class="nav-item">
+            <a class="nav-link"  href="productos.html">Productos</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link"  href="nosotros.html">Nosotros</a>
+        </li>
+       <li class="nav-item">
+            <a class="nav-link"  href="blogs.html">Blogs</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" href="contacto.html">contacto</a>
+        </li>
+        </ul>
+        <a href="carrito.html" class="btn btn-sm btn-outline-dark position-relative  ms-3 ms-md-4 ms-lg-5"  id="btn-cart">
+            <i class="bi bi-cart-fill"></i>
+            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" id="cart-count">0</span>
+         </a>
+        
+        </div>
+    </div>
+    </nav>  
+    </header>
+     <main class="container mt-4">
+    <div class="row g-4">
+      <!-- IZQUIERDA: lista -->
+      <div class="col-lg-8">
+        <h1 class="h4 mb-3">Mi carrito de compras</h1>
+        <div id="lista-carrito" class="vstack gap-3"></div>
+      </div>
+
+      <!-- DERECHA: resumen -->
+      <div class="col-lg-4">
+        <div class="card shadow-sm rounded-4 sticky-lg-top" style="top:80px">
+          <div class="card-body">
+            <h2 class="h5 mb-3">Resumen</h2>
+
+            <div class="d-flex justify-content-between mb-1">
+              <span>Subtotal</span><strong id="subtotal">$ 0</strong>
+            </div>
+            <div class="d-flex justify-content-between mb-2">
+              <span>Descuento</span><strong id="descuento">- $ 0</strong>
+            </div>
+            <hr class="my-2">
+            <div class="d-flex justify-content-between mb-3">
+              <span>Total</span><strong id="total">$ 0</strong>
+            </div>
+
+            <label class="form-label small">Código de descuento</label>
+        <div class="input-group input-cupon mb-2">
+        <input id="codigo" class="form-control" placeholder="Ej: SWEET10">
+        <button id="aplicar" class="btn btn-rosa rounded-pill px-3">Aplicar</button>
+        </div>
+            <div id="msg-cupon" class="form-text"></div>
+
+            <button id="pagar" class="btn btn-rosa w-100 mt-3">Pagar</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+    </main>
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4">
+                    <h6>Métodos de pago</h6>
+                    <img src="assets/img/visa.png" alt="Visa" width="50">
+                    <img src="assets/img/mastercard.png" alt="MasterCard" width="30">
+                </div>
+                <div class="col-md-4">
+                    <h6>Síguenos</h6>
+                    <i class="bi bi-facebook fs-6 me-2"></i>
+                    <i class="bi bi-instagram fs-6 me-2"></i>
+                    <i class="bi bi-twitter fs-6"></i>
+                </div>
+                 <div class="col-md-4">
+                    <h6>Suscríbete</h6>
+                    <form class="d-flex">
+                    <input type="email" class="form-control me-2" placeholder="Tu correo">
+                    <button class="btn btn-primary" type="submit">Suscribirse</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </footer>
+     <script src="assets/js/cart-utils.js"></script>
+     <script src="assets/js/carrito.js" ></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+</body>
+</html>
